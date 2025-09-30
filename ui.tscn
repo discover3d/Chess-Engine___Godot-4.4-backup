@@ -1,0 +1,120 @@
+[gd_scene load_steps=8 format=3 uid="uid://c741fnux176wy"]
+
+[ext_resource type="Script" uid="uid://b1bpeh7wk821h" path="res://ui.gd" id="1_27fn8"]
+[ext_resource type="Texture2D" uid="uid://dsjnsw3hsu35h" path="res://assets/board.png" id="1_fyqef"]
+[ext_resource type="FontFile" uid="uid://c0y1xkb5amm44" path="res://assets/Jersey10-Regular.ttf" id="2_m6e0p"]
+[ext_resource type="Texture2D" uid="uid://cvi2b73urrqe1" path="res://assets/check_box_off.png" id="4_e2l4f"]
+[ext_resource type="Texture2D" uid="uid://tjxaj15nh51n" path="res://assets/check_box_on.png" id="5_waa4j"]
+[ext_resource type="Texture2D" uid="uid://tjd0c0n8x3ge" path="res://assets/play_button.png" id="11_n5rqp"]
+[ext_resource type="Texture2D" uid="uid://cshw2tivfklrt" path="res://assets/play_button_hover.png" id="12_gs482"]
+
+[node name="ui" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_27fn8")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_fyqef")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 640
+
+[node name="panel_contol_v_box_cont" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="player2_timer_cont" type="MarginContainer" parent="MarginContainer/panel_contol_v_box_cont"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = -1
+
+[node name="player2_timer_label" type="Label" parent="MarginContainer/panel_contol_v_box_cont/player2_timer_cont"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.411765, 0.321569, 0.211765, 1)
+theme_override_fonts/font = ExtResource("2_m6e0p")
+theme_override_font_sizes/font_size = 56
+text = "10:00"
+horizontal_alignment = 1
+
+[node name="play_against_ai_cont" type="MarginContainer" parent="MarginContainer/panel_contol_v_box_cont"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_top = 125
+
+[node name="play_against_ai_hbox_cont" type="HBoxContainer" parent="MarginContainer/panel_contol_v_box_cont/play_against_ai_cont"]
+layout_mode = 2
+theme_override_constants/separation = 17
+alignment = 1
+
+[node name="play_against_ai_check_box" type="TextureButton" parent="MarginContainer/panel_contol_v_box_cont/play_against_ai_cont/play_against_ai_hbox_cont"]
+texture_filter = 1
+layout_mode = 2
+toggle_mode = true
+texture_normal = ExtResource("4_e2l4f")
+texture_pressed = ExtResource("5_waa4j")
+stretch_mode = 5
+
+[node name="play_against_ai_label" type="Label" parent="MarginContainer/panel_contol_v_box_cont/play_against_ai_cont/play_against_ai_hbox_cont"]
+texture_filter = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.411765, 0.321569, 0.211765, 1)
+theme_override_fonts/font = ExtResource("2_m6e0p")
+theme_override_font_sizes/font_size = 56
+text = "Play against AI"
+
+[node name="play_button_cont" type="MarginContainer" parent="MarginContainer/panel_contol_v_box_cont"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 112
+theme_override_constants/margin_top = 93
+theme_override_constants/margin_right = 112
+theme_override_constants/margin_bottom = 63
+
+[node name="play_button" type="TextureButton" parent="MarginContainer/panel_contol_v_box_cont/play_button_cont"]
+texture_filter = 1
+layout_mode = 2
+texture_normal = ExtResource("11_n5rqp")
+texture_hover = ExtResource("12_gs482")
+
+[node name="play_button_label" type="Label" parent="MarginContainer/panel_contol_v_box_cont/play_button_cont"]
+texture_filter = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.76635, 0.603, 1)
+theme_override_fonts/font = ExtResource("2_m6e0p")
+theme_override_font_sizes/font_size = 56
+text = "PLAY"
+horizontal_alignment = 1
+
+[node name="player1_timer_cont" type="MarginContainer" parent="MarginContainer/panel_contol_v_box_cont"]
+layout_mode = 2
+theme_override_constants/margin_bottom = 16
+
+[node name="player1_timer_label" type="Label" parent="MarginContainer/panel_contol_v_box_cont/player1_timer_cont"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.411765, 0.321569, 0.211765, 1)
+theme_override_fonts/font = ExtResource("2_m6e0p")
+theme_override_font_sizes/font_size = 56
+text = "10:00"
+horizontal_alignment = 1
+
+[connection signal="toggled" from="MarginContainer/panel_contol_v_box_cont/play_against_ai_cont/play_against_ai_hbox_cont/play_against_ai_check_box" to="." method="_on_play_against_ai_check_box_toggled"]
+[connection signal="pressed" from="MarginContainer/panel_contol_v_box_cont/play_button_cont/play_button" to="." method="_on_play_button_pressed"]
